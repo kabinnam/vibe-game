@@ -1,5 +1,6 @@
 using System;
 using Godot;
+using VibeGame.Effects;
 
 namespace VibeGame.Player;
 
@@ -28,6 +29,7 @@ public partial class PlayerController : CharacterBody3D
     private AnimationTree _animTree;
     private float _vapeArmBlend; // 0 = arm follows idle/walk/run, 1 = hand at mouth
     private Marker3D _lookAnchor; // LookAnchor marker in Player.tscn: where NPCs should aim their heads at us
+    private VaporEmitter _vaporEmitter;
     private Guid _vapingSanityModifierHandle;
 
     // Public API for observers (e.g. Guard, Main). The player owns knowledge of its own anatomy; move the LookAnchor node to change it.
@@ -64,6 +66,9 @@ public partial class PlayerController : CharacterBody3D
         }
         Sanity = GetNode<Sanity>("Sanity");
         Lungs = GetNode<Lungs>("Lungs");
+        _vaporEmitter = GetNode<VaporEmitter>("%VaporEmitter");
+
+        _vaporEmitter.Emitting = Lungs.State == Lungs.BreathState.Exhaling;
         Lungs.StateChanged += OnLungsStateChanged;
 
         Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -176,6 +181,8 @@ public partial class PlayerController : CharacterBody3D
 
     private void OnLungsStateChanged(Lungs.BreathState state)
     {
+        _vaporEmitter.Emitting = state == Lungs.BreathState.Exhaling;
+
         bool shouldRecoverSanity = state == Lungs.BreathState.Inhaling;
         bool isRecoveringSanity = _vapingSanityModifierHandle != Guid.Empty;
 
