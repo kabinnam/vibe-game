@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cs0jllh8ktrup"]
+
+[ext_resource type="Shader" uid="uid://yv4o37a6g56y" path="res://Resources/Materials/VaporSoft.gdshader" id="1_of7ha"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_of7ha")
+shader_parameter/soft_edges_enabled = true
+shader_parameter/edge_softness = 0.8
+shader_parameter/opacity_multiplier = 0.50000002375
+shader_parameter/fill_light = 0.25

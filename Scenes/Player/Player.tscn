@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://c8xahiuvgh46h" path="res://Assets/Characters/YBot.fbx" id="1_ybot"]
 [ext_resource type="AnimationLibrary" uid="uid://vwvd2adnxquv" path="res://Assets/Animations/Jogging.fbx" id="2_ude3g"]
 [ext_resource type="AnimationLibrary" uid="uid://bhsi27wsrlndn" path="res://Assets/Animations/Smoking.fbx" id="3_4wape"]
+[ext_resource type="PackedScene" uid="uid://ce1f3dkp8rmgd" path="res://Scenes/Effects/Vapor/VaporEmitter.tscn" id="3_ji083"]
 [ext_resource type="AnimationLibrary" uid="uid://77166bvgmsug" path="res://Assets/Animations/StandIdle.fbx" id="3_jmcll"]
 [ext_resource type="AnimationLibrary" uid="uid://pbmmwf86dfit" path="res://Assets/Animations/Walking.fbx" id="4_4wape"]
 [ext_resource type="Script" uid="uid://8885gom1j5k2" path="res://Scenes/Player/Sanity.cs" id="7_t26db"]
@@ -158,6 +159,17 @@ surface_material_override/0 = SubResource("StandardMaterial3D_gffps")
 
 [node name="Alpha_Joints" parent="Visuals/YBot/GeneralSkeleton" index="1" unique_id=1790312716]
 surface_material_override/0 = SubResource("StandardMaterial3D_l4iut")
+
+[node name="MouthAttachment" type="BoneAttachment3D" parent="Visuals/YBot/GeneralSkeleton" index="2" unique_id=1977342968]
+transform = Transform3D(0.999354, -0.0145942625, 0.032843977, 0.018195769, 0.9935217, -0.11217603, -0.030994074, 0.11270117, 0.99314535, 0.05857081, 1.5845135, 0.020250626)
+bone_name = "Head"
+bone_idx = 5
+
+[node name="MouthAnchor" type="Marker3D" parent="Visuals/YBot/GeneralSkeleton/MouthAttachment" unique_id=1834059933]
+transform = Transform3D(-1.0000013, 0, -8.742278e-08, 0, 1, 0, 8.742289e-08, 0, -1, -0.004630469, -0.008328795, 0.13719197)
+
+[node name="VaporEmitter" parent="Visuals/YBot/GeneralSkeleton/MouthAttachment/MouthAnchor" unique_id=100777923 instance=ExtResource("3_ji083")]
+unique_name_in_owner = true
 
 [node name="AnimationPlayer" parent="Visuals/YBot" index="1" unique_id=158963745]
 libraries/Jogging = ExtResource("2_ude3g")
