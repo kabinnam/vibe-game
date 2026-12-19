@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cstore1000001" path="res://Scenes/Environment/StorageRoom.tscn" id="6"]
 [ext_resource type="PackedScene" uid="uid://cn5ikscjaeeqx" path="res://Scenes/Environment/Barrel.tscn" id="6_k7jiq"]
 [ext_resource type="PackedScene" uid="uid://vykpfhwc1w65" path="res://Scenes/Environment/Lamp.tscn" id="7_3s5ue"]
+[ext_resource type="CompressedTexture3D" uid="uid://yxxtho3eyhta" path="res://Scenes/Environment/Arena.EnvironmentSDF_data.exr" id="8_0gxf7"]
 [ext_resource type="PackedScene" uid="uid://dvq0sdumientq" path="res://Scenes/Enemies/Guard.tscn" id="8_0hfyg"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_b1kcs"]
@@ -153,6 +154,12 @@ transform = Transform3D(0.9868905, 0, -0.16139129, 0.055630375, 0.93871564, 0.34
 
 [node name="Barrel7" parent="Navigation" unique_id=1328236633 instance=ExtResource("6_k7jiq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0735466, 3.45, -6.4132333)
+
+[node name="EnvironmentSDF" type="GPUParticlesCollisionSDF3D" parent="Navigation" unique_id=1935846464]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+size = Vector3(32, 10, 22)
+resolution = 4
+texture = ExtResource("8_0gxf7")
 
 [node name="Guard1" parent="." unique_id=1480189877 node_paths=PackedStringArray("Waypoints") instance=ExtResource("8_0hfyg")]
 transform = Transform3D(0.006734982, 0, 0.99997735, 0, 1, 0, -0.99997735, 0, 0.006734982, 1.2308989, 0, -2.8930235)
